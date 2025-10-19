@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butterfly Confession 🦋</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom right, #c9e4ff, #fbc2eb);
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 3em;
+      opacity: 0;
+      animation: fadeIn 2s forwards 1s;
+    }
+
+    p {
+      font-size: 1.5em;
+      opacity: 0;
+      animation: fadeIn 2s forwards 3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .butterfly {
+      position: absolute;
+      font-size: 24px;
+      animation: flutter 8s linear infinite;
+      opacity: 0.9;
+      transform-origin: center;
+    }
+
+    @keyframes flutter {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      25% {
+        transform: translate(100px, -150px) rotate(15deg);
+      }
+      50% {
+        transform: translate(-80px, -300px) rotate(-10deg);
+      }
+      75% {
+        transform: translate(50px, -450px) rotate(10deg);
+      }
+      100% {
+        transform: translate(0, -600px) rotate(0deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hey... 🦋</h1>
+    <p>I just wanted to tell you...<br><strong>You make my heart flutter. 💖</strong></p>
+  </div>
+
+  <script>
+    function createButterfly() {
+      const butterfly = document.createElement("div");
+      butterfly.classList.add("butterfly");
+      // Random butterfly emoji
+      const butterflies = ["🦋", "💙", "💜", "🩵"];
+      butterfly.textContent = butterflies[Math.floor(Math.random() * butterflies.length)];
+
+      butterfly.style.left = Math.random() * 100 + "vw";
+      butterfly.style.fontSize = Math.random() * 20 + 20 + "px";
+      butterfly.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+      document.body.appendChild(butterfly);
+
+      setTimeout(() => {
+        butterfly.remove();
+      }, 8000);
+    }
+
+    setInterval(createButterfly, 400);
+  </script>
+</body>
+</html>
